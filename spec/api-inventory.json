@@ -1,0 +1,956 @@
+{
+  "project": "Casvt/Kapowarr",
+  "version": "1.3.2",
+  "license": "GPL-3.0-only",
+  "commit": "c191dda6617929c81292483a8cc07f631111dae2",
+  "tag": "V1.3.2",
+  "tagObject": "d0d71168b3ab132429ad00138420820e491f13cb",
+  "root": "frontend/api.py",
+  "sourceSha256": "bf500406d3ba1d6d28a5b5a2d70b133b2f7342123655c2bf3a2667185e7d8dbb",
+  "routeTreeSha256": "4fa5395317aa39053fa7227c0e52b6e6f4c11cbb00f5289c6f89d6b5f9b98dd8",
+  "extractor": "Hand-written route facts from Casvt/Kapowarr V1.3.2 (method, path, our one-line summary). Purposes are original. Upstream source, docs, and response schemas are not copied into this package. scripts/gen-operations.mjs maps or excludes every inventory route.",
+  "files": [
+    {
+      "path": "frontend/api.py",
+      "sha256": "bf500406d3ba1d6d28a5b5a2d70b133b2f7342123655c2bf3a2667185e7d8dbb"
+    },
+    {
+      "path": "backend/internals/server.py",
+      "sha256": "1df2b67d6a28d2873786a2371bdbe250f264e6c80ac024442481e405796167ed"
+    },
+    {
+      "path": "frontend/ui.py",
+      "sha256": "fe7c8602ffc80f4ea08681096e2827925326f57a7d30482e4c9e1b86b3d45ad8"
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/auth",
+      "operationId": "post_api_auth",
+      "summary": "Exchange a UI password for the API key.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/check",
+      "operationId": "post_api_auth_check",
+      "summary": "Check that the API key is accepted.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/public",
+      "operationId": "get_api_public",
+      "summary": "Read which UI login mode is enabled, without requiring a key.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/about",
+      "operationId": "get_api_system_about",
+      "summary": "Read the version, Python version, database location, and host OS.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/status",
+      "operationId": "get_api_system_status",
+      "summary": "Read active status notices such as a full root folder or a rate limit.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/status",
+      "operationId": "delete_api_system_status",
+      "summary": "Clear one status notice, or every notice when type is omitted.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/logs",
+      "operationId": "get_api_system_logs",
+      "summary": "Download the current log file as bytes.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/tasks",
+      "operationId": "get_api_system_tasks",
+      "summary": "List tasks that are queued or running.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/tasks",
+      "operationId": "post_api_system_tasks",
+      "summary": "Queue a task such as refresh_and_scan, auto_search, mass_rename, or mass_convert.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/tasks/history",
+      "operationId": "get_api_system_tasks_history",
+      "summary": "Read finished tasks, optionally from an offset.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/tasks/history",
+      "operationId": "delete_api_system_tasks_history",
+      "summary": "Delete the task history.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/tasks/planning",
+      "operationId": "get_api_system_tasks_planning",
+      "summary": "Read the cron schedule for repeating tasks.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/system/tasks/planning",
+      "operationId": "put_api_system_tasks_planning",
+      "summary": "Change the cron schedule for one repeating task.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/tasks/{task_id}",
+      "operationId": "get_api_system_tasks_task_id",
+      "summary": "Read one queued or running task.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/system/tasks/{task_id}",
+      "operationId": "delete_api_system_tasks_task_id",
+      "summary": "Cancel one queued task.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/power/shutdown",
+      "operationId": "post_api_system_power_shutdown",
+      "summary": "Stop the Kapowarr process.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/power/restart",
+      "operationId": "post_api_system_power_restart",
+      "summary": "Restart the Kapowarr process.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/database",
+      "operationId": "get_api_system_database",
+      "summary": "Download a copy of the SQLite database.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/database",
+      "operationId": "post_api_system_database",
+      "summary": "Upload a replacement SQLite database as multipart form data.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/database/backups",
+      "operationId": "get_api_system_database_backups",
+      "summary": "List database backup files Kapowarr has kept.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/system/database/backups/{b_idx}",
+      "operationId": "get_api_system_database_backups_b_idx",
+      "summary": "Download one database backup file.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/database/backups/{b_idx}",
+      "operationId": "post_api_system_database_backups_b_idx",
+      "summary": "Replace the live database with one backup.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "operationId": "get_api_settings",
+      "summary": "Read public settings. The API key and other secrets are redacted here.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings",
+      "operationId": "put_api_settings",
+      "summary": "Update public settings. Host, port, or url_base changes restart the process.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/settings",
+      "operationId": "delete_api_settings",
+      "summary": "Reset named settings back to their defaults.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/api_key",
+      "operationId": "post_api_settings_api_key",
+      "summary": "Generate a new API key and invalidate the current one.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/availableformats",
+      "operationId": "get_api_settings_availableformats",
+      "summary": "List archive and book formats this install can convert to.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/rootfolder",
+      "operationId": "get_api_rootfolder",
+      "summary": "List root folders and their disk space.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/rootfolder",
+      "operationId": "post_api_rootfolder",
+      "summary": "Add a root folder. The directory must already exist.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/rootfolder/{id}",
+      "operationId": "get_api_rootfolder_id",
+      "summary": "Read one root folder.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/rootfolder/{id}",
+      "operationId": "put_api_rootfolder_id",
+      "summary": "Rename one root folder path.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/rootfolder/{id}",
+      "operationId": "delete_api_rootfolder_id",
+      "summary": "Delete one root folder record. Fails when a volume still uses it.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/remotemapping",
+      "operationId": "get_api_remotemapping",
+      "summary": "List path maps between an external download client and this host.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/remotemapping",
+      "operationId": "post_api_remotemapping",
+      "summary": "Add a remote path map for one external download client.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/remotemapping/{id}",
+      "operationId": "get_api_remotemapping_id",
+      "summary": "Read one remote path map.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/remotemapping/{id}",
+      "operationId": "put_api_remotemapping_id",
+      "summary": "Update one remote path map.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/remotemapping/{id}",
+      "operationId": "delete_api_remotemapping_id",
+      "summary": "Delete one remote path map.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/indexers",
+      "operationId": "get_api_indexers",
+      "summary": "List indexer clients used to search for issues.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/indexers",
+      "operationId": "post_api_indexers",
+      "summary": "Add an indexer client.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/indexers/options",
+      "operationId": "get_api_indexers_options",
+      "summary": "List indexer client types and the fields each one needs.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/indexers/test",
+      "operationId": "post_api_indexers_test",
+      "summary": "Contact an indexer with the given settings without saving them.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/indexers/{id}",
+      "operationId": "get_api_indexers_id",
+      "summary": "Read one indexer client.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/indexers/{id}",
+      "operationId": "put_api_indexers_id",
+      "summary": "Update one indexer client.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/indexers/{id}",
+      "operationId": "delete_api_indexers_id",
+      "summary": "Delete one indexer client.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/libraryimport",
+      "operationId": "get_api_libraryimport",
+      "summary": "Propose library folders to import. This can scan disk and query ComicVine.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/libraryimport",
+      "operationId": "post_api_libraryimport",
+      "summary": "Import proposed folders as volumes. rename_files is a query flag.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/search",
+      "operationId": "get_api_volumes_search",
+      "summary": "Search ComicVine for volumes to add. This only queries and needs a ComicVine key.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/volumes/search",
+      "operationId": "post_api_volumes_search",
+      "summary": "Preview the folder name Kapowarr would use for a ComicVine volume. Nothing is saved.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes",
+      "operationId": "get_api_volumes",
+      "summary": "List library volumes, or search titles already in the library.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/volumes",
+      "operationId": "post_api_volumes",
+      "summary": "Add a volume from a ComicVine id. auto_search true also queues a search.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/stats",
+      "operationId": "get_api_volumes_stats",
+      "summary": "Read library counts such as volumes, monitored issues, and downloaded issues.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/{id}",
+      "operationId": "get_api_volumes_id",
+      "summary": "Read one volume, including its issues and the files attached to those issues.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/volumes/{id}",
+      "operationId": "put_api_volumes_id",
+      "summary": "Edit monitoring, the root folder, or the volume folder.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/volumes/{id}",
+      "operationId": "delete_api_volumes_id",
+      "summary": "Delete one volume. delete_folder true also removes its directory.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/{id}/cover",
+      "operationId": "get_api_volumes_id_cover",
+      "summary": "Download the volume cover as a JPEG.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/issues/{id}",
+      "operationId": "get_api_issues_id",
+      "summary": "Read one issue, including monitored state and attached files.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/issues/{id}",
+      "operationId": "put_api_issues_id",
+      "summary": "Mark one issue monitored or unmonitored.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/{id}/manualmatch",
+      "operationId": "get_api_volumes_id_manualmatch",
+      "summary": "List file-to-issue matches for one volume.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/volumes/{id}/manualmatch",
+      "operationId": "put_api_volumes_id_manualmatch",
+      "summary": "Replace file-to-issue matches for one volume.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/{id}/rename",
+      "operationId": "get_api_volumes_id_rename",
+      "summary": "Preview file renames for a volume. This does not rename anything.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/issues/{id}/rename",
+      "operationId": "get_api_issues_id_rename",
+      "summary": "Preview file renames for one issue. This does not rename anything.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/{id}/convert",
+      "operationId": "get_api_volumes_id_convert",
+      "summary": "Preview format conversion for a volume. This does not convert files.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/issues/{id}/convert",
+      "operationId": "get_api_issues_id_convert",
+      "summary": "Preview format conversion for one issue. This does not convert files.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/volumes/{id}/manualsearch",
+      "operationId": "get_api_volumes_id_manualsearch",
+      "summary": "Search indexers for downloads for one volume. Nothing is queued.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/volumes/{id}/download",
+      "operationId": "post_api_volumes_id_download",
+      "summary": "Queue a download link for one volume.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/issues/{id}/manualsearch",
+      "operationId": "get_api_issues_id_manualsearch",
+      "summary": "Search indexers for downloads for one issue. Nothing is queued.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/issues/{id}/download",
+      "operationId": "post_api_issues_id_download",
+      "summary": "Queue a download link for one issue.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/queue",
+      "operationId": "get_api_activity_queue",
+      "summary": "List the download queue.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/activity/queue",
+      "operationId": "delete_api_activity_queue",
+      "summary": "Remove every item from the download queue.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/queue/{download_id}",
+      "operationId": "get_api_activity_queue_download_id",
+      "summary": "Read one download queue item.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/activity/queue/{download_id}",
+      "operationId": "put_api_activity_queue_download_id",
+      "summary": "Move one queue item to a new index.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/activity/queue/{download_id}",
+      "operationId": "delete_api_activity_queue_download_id",
+      "summary": "Remove one queue item. blocklist true also records the link.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/history",
+      "operationId": "get_api_activity_history",
+      "summary": "Read download history, optionally for one volume or issue.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/activity/history",
+      "operationId": "delete_api_activity_history",
+      "summary": "Delete download history.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/activity/folder",
+      "operationId": "delete_api_activity_folder",
+      "summary": "Delete files sitting in the temporary download folder.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/blocklist",
+      "operationId": "get_api_blocklist",
+      "summary": "List blocklisted download links.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/blocklist",
+      "operationId": "post_api_blocklist",
+      "summary": "Add one link to the blocklist.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/blocklist",
+      "operationId": "delete_api_blocklist",
+      "summary": "Clear the whole blocklist.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/blocklist/{id}",
+      "operationId": "get_api_blocklist_id",
+      "summary": "Read one blocklist entry.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/blocklist/{id}",
+      "operationId": "delete_api_blocklist_id",
+      "summary": "Delete one blocklist entry.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/credentials",
+      "operationId": "get_api_credentials",
+      "summary": "List Mega and Pixeldrain accounts. Passwords and API keys are redacted.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/credentials",
+      "operationId": "post_api_credentials",
+      "summary": "Add a Mega or Pixeldrain account.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/credentials/{id}",
+      "operationId": "get_api_credentials_id",
+      "summary": "Read one stored account. Passwords and API keys are redacted.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/credentials/{id}",
+      "operationId": "delete_api_credentials_id",
+      "summary": "Delete one stored account.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/externalclients",
+      "operationId": "get_api_externalclients",
+      "summary": "List external download clients. Passwords and tokens are redacted.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/externalclients",
+      "operationId": "post_api_externalclients",
+      "summary": "Add an external download client such as qBittorrent or Transmission.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/externalclients/options",
+      "operationId": "get_api_externalclients_options",
+      "summary": "List external client types and the fields each one needs.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/externalclients/test",
+      "operationId": "post_api_externalclients_test",
+      "summary": "Contact an external client with the given settings without saving them.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/externalclients/{id}",
+      "operationId": "get_api_externalclients_id",
+      "summary": "Read one external download client. Passwords and tokens are redacted.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/externalclients/{id}",
+      "operationId": "put_api_externalclients_id",
+      "summary": "Update one external download client.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/externalclients/{id}",
+      "operationId": "delete_api_externalclients_id",
+      "summary": "Delete one external download client.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/masseditor",
+      "operationId": "post_api_masseditor",
+      "summary": "Run one library action on many volumes. Pass the Kapowarr action name as editor_action.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/files/{f_id}",
+      "operationId": "get_api_files_f_id",
+      "summary": "Read one library file record by its id.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/files/{f_id}",
+      "operationId": "delete_api_files_f_id",
+      "summary": "Delete one issue file from disk and from the library.",
+      "sourceFile": "frontend/api.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/socket.io",
+      "operationId": "get_api_socket_io",
+      "summary": "Socket.IO handshake for the web UI.",
+      "sourceFile": "backend/internals/server.py",
+      "spec": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/socket.io",
+      "operationId": "post_api_socket_io",
+      "summary": "Socket.IO polling post for the web UI.",
+      "sourceFile": "backend/internals/server.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/manifest.json",
+      "operationId": "get_manifest_json",
+      "summary": "Browser web-app manifest for the built-in UI.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/login",
+      "operationId": "get_login",
+      "summary": "HTML login page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "operationId": "get_ui_root",
+      "summary": "HTML library page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/add",
+      "operationId": "get_add",
+      "summary": "HTML page for adding a volume.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/library-import",
+      "operationId": "get_library_import",
+      "summary": "HTML page for importing folders.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/volumes/{id}",
+      "operationId": "get_volumes_id",
+      "summary": "HTML page for one volume.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/activity/queue",
+      "operationId": "get_activity_queue",
+      "summary": "HTML download queue page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/activity/history",
+      "operationId": "get_activity_history",
+      "summary": "HTML download history page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/activity/blocklist",
+      "operationId": "get_activity_blocklist",
+      "summary": "HTML blocklist page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/system/status",
+      "operationId": "get_system_status",
+      "summary": "HTML status page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/system/tasks",
+      "operationId": "get_system_tasks",
+      "summary": "HTML tasks page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/system/backups",
+      "operationId": "get_system_backups",
+      "summary": "HTML backups page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/settings",
+      "operationId": "get_settings",
+      "summary": "Redirect to the media-management settings page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/settings/mediamanagement",
+      "operationId": "get_settings_mediamanagement",
+      "summary": "HTML media-management settings page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/settings/indexers",
+      "operationId": "get_settings_indexers",
+      "summary": "HTML indexer settings page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/settings/download",
+      "operationId": "get_settings_download",
+      "summary": "HTML download settings page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/settings/downloadclients",
+      "operationId": "get_settings_downloadclients",
+      "summary": "HTML download-client settings page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/settings/metadata",
+      "operationId": "get_settings_metadata",
+      "summary": "HTML metadata settings page.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/settings/general",
+      "operationId": "get_settings_general",
+      "summary": "HTML general settings page, including the API key field.",
+      "sourceFile": "frontend/ui.py",
+      "spec": false
+    },
+    {
+      "method": "GET",
+      "path": "/static/{path}",
+      "operationId": "get_static_path",
+      "summary": "Static CSS, JavaScript, and images for the built-in UI.",
+      "sourceFile": "backend/internals/server.py",
+      "spec": false
+    }
+  ]
+}
